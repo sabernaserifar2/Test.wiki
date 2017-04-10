@@ -76,7 +76,7 @@ For the _pqeq_ atom style the [_Atom_](http://lammps.sandia.gov/doc/read_data.ht
 
 atom-ID molecule-ID atom-type q x y z sx sy sz 
 
-where sx,sy,sz are the relative positions of the shell of atom _i_ with respect to the core of the atom _i_
+where sx,sy,sz are the relative positions of the shell of atom _i_ with respect to the core of the atom _i_.
 
 ## 4. Coupling PQEq with other Potentials
 
