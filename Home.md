@@ -1,13 +1,18 @@
 # Polarizable Charge Equilibration Model
 Electrostatic interactions play a critical role in determining the properties, structures, and dynamics of chemical, biochemical, and material systems. These interactions are described well at the level of quantum mechanics (QM) but not so well for the various models used in force field simulations of these systems. **Polarizable Charge Equilibration (PQEq)** model has been developed to predict rapidly and dynamically the atomic charges and polarization underlying the electrostatic interactions. The parameters for PQEq are derived from experimental atomic properties of all elements up to Nobelium (atomic no. =102). 
 ## 1. Overview of the model
-The polarization is described using an atomic sized Gaussian shaped electron density that can polarize away from the core in response to internal and external electric fields, while at the same time adjusting the charge on each core (also described as a Gaussian function) so as to achieve a constant chemical potential across all atoms of the system. A schematic of the PQEq model for a two atom system is shown below (Fig. 1). 
-
+The polarization is described using an atomic sized Gaussian shaped electron density that can polarize away from the core in response to internal and external electric fields, while at the same time adjusting the charge on each core (also described as a Gaussian function) so as to achieve a constant chemical potential across all atoms of the system. A schematic of the PQEq model for a two atom system is shown below (Fig. 1). Defining the total charge (core plus shell) on _i_-th atom as _q<sub>i</sub>_, the individual charges on the core and shell are _q<sub>ic</sub> = q<sub>i</sub> + Z<sub>i</sub>_ and _q<sub>is</sub> = -Z<sub>i</sub>_, respectively. 
 <img src="http://i64.tinypic.com/2eog0oj.jpg" border="0" alt="Image and video hosting by TinyPic">
 
 Fig 1. Partition of a two-atom system into core and shell for the PQEq model. Both cores and shells are described by spherical _1s_ Gaussian charge distributions. The core (_ρ<sub>ic</sub>_) consists of two parts; _ρ<sub>i</sub>_ with a variable total charge (_q<sub>i</sub>_) and _ρ<sub>iZ</sub>_ with a fixed total charge (_Z<sub>i</sub>_). The shell (_ρ<sub>is</sub>_) has a fixed total charge of _-Z<sub>i</sub>_. The shell and core of an atom interact with each other through a harmonic spring force. Cores and shells of different atoms interact with each other through Coulombic interactions as well. The atomic charge on each core (_q<sub>i</sub>_) is allowed flow within the system until the atomic chemical potentials are equalized. 
 
+
+The Coulombic energy is expressed as
+
 <img src="http://i66.tinypic.com/2yjrdp1.jpg" border="0" alt="Image and video hosting by TinyPic">
+
+
+
 
 ## 2. Compiling the Code
 The PQEq code has been developed as a [package](http://lammps.sandia.gov/doc/Section_packages.html) for [LAMMPS](http://lammps.sandia.gov/) molecular dynamics simulator. 
