@@ -82,7 +82,7 @@ where sx,sy,sz are the relative positions of the shell of atom _i_ with respect 
 
 Our implementation allows hybrid combination of PQEq with other available potentials in LAMMPS (e.g. ReaxFF, UFF, Dreiding, CHARMM, and COMPASS) to account for the electrostatic part of the interactions. It is done via the LAMMPS [hybrid and hybrid/overlay styles](http://lammps.sandia.gov/doc/pair_hybrid.html) commands.     
  
-### 4. Examples
+## 4. Examples
 
 The example directory contains several examples for running simulations with PQEq. The example/01PlainPQEq provides the input files for running plain PQEq calculation on the ice crystal. The example/02PQEqReaxFF directory contains an example of coupling PQEq with ReaxFF force field for reactive simulation of RDX explosive. 
 
