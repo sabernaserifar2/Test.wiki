@@ -84,97 +84,13 @@ Our implementation allows hybrid combination of PQEq with other available potent
  
 ### 4. Examples
 
+The example directory contains several examples for running simulations with PQEq. The example/01PlainPQEq provides the input files for running plain PQEq calculation on the ice crystal. The example/02PQEqReaxFF directory contains an example of coupling PQEq with ReaxFF force field for reactive simulation of RDX explosive. 
 
+Use the following command to run each example:
 
-`units             real`
-`boundary          p p p`
-`atom_style        pqeq`
-`read_data         data_i
-pair_style        coul/pqeqgauss 0 12.0
+`lmp_foo < lammps.in`
 
-
-`boundary f f f`
-
-`units real`
-
-`neighbor 2.0 nsq`
-
-`atom_style pqeq`
-
-'pair_style coul/pqeqgauss 10 12
-read_data twoatom.data
-fix 1 all pqeq 20.0 1.0
-thermo 1
-dump 1 all custom 1 dump.out id x y z q
-timestep 1
-run 100
-
-
-The _atom_style_ command invokes reading the initial atomic coordinates, molecular topology, and (optionally) PQEq coefficients from the data file (see below). The _pair_style_ computes the electrostatic potential energy, atomic forces, and virials based on the PQEq potential. The _fix_ updates the atomic charges and shell positions for _nevery_ time steps   
-
-
-
-What things you need to install the software and how to install them
-
-```
-Give examples
-```
-
-### Installing
-
-A step by step series of examples that tell you have to get a development env running
-
-Say what the step will be
-
-```
-Give the example
-```
-
-And repeat
-
-```
-until finished
-```
-
-End with an example of getting some data out of the system or using it for a little demo
-
-## Running the tests
-
-Explain how to run the automated tests for this system
-
-### Break down into end to end tests
-
-Explain what these tests test and why
-
-```
-Give an example
-```
-
-### And coding style tests
-
-Explain what these tests test and why
-
-```
-Give an example
-```
-
-## Deployment
-
-Add additional notes about how to deploy this on a live system
-
-## Built With
-
-* [Dropwizard](http://www.dropwizard.io/1.0.2/docs/) - The web framework used
-* [Maven](https://maven.apache.org/) - Dependency Management
-* [ROME](https://rometools.github.io/rome/) - Used to generate RSS Feeds
-
-## Contributing
-
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
-
-## Versioning
-
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/your/project/tags). 
+where _lmp_foo_ is the LAMMPS executable binary and _lammps.in_ is the LAMMPS input control file (see above). 
 
 ## Authors
 
