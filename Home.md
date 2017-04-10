@@ -23,7 +23,7 @@ To run PQEq, the user should provide at least two files:
 1. Input file: contains the [LAMMPS commands](http://lammps.sandia.gov/doc/Section_commands.html) to run a simulation
 2. Data file: contains information about the size of the problem, initial core and shell coordinates, molecular topology, and (optionally) PQEq parameters.   
 
-## 3.1. Input file
+### 3.1. Input file
 The following commands should be added to the [LAMMPS input](http://lammps.sandia.gov/doc/Section_commands.html) file:
 
 `units real` 
@@ -40,12 +40,12 @@ The following commands should be added to the [LAMMPS input](http://lammps.sandi
 * Nevery = perform PQEq charge and shell equlibriation every this many steps
 * tolerance = precision to which charges will be equilibrated
 
-### Example
+#### Example
 `pair_style coul/pqeqgauss 0.0 12.0`
 
 `fix pqeq all pqeq 1 0.0 12.0 1.0e-6`
 
-### Description 
+#### Description 
 The [_units_](http://lammps.sandia.gov/doc/units.html) command sets all quantities specified in the input script and data file to [real units](http://lammps.sandia.gov/doc/units.html) which is required by PQEq. The [_atom_style_](http://lammps.sandia.gov/doc/atom_style.html) commands defines the style of atoms and determines what attributes are associated with the atoms. The [_pair_style_](http://lammps.sandia.gov/doc/pair_style.html) command computes the electrostatic potential energy, atomic forces, and virials based on the PQEq potential (see above eqaution). The [_fix_](http://lammps.sandia.gov/doc/fix.html) updates the atomic charges and shell positions each _Nevery_ time steps. 
 The parameters of PQEq could be either defined in the input file (right after the _pair_style_ command):
 
@@ -68,7 +68,7 @@ or in the data file (see next section):
 * Ks= spring force constant for 2nd order term 
 * K4= spring force constant for 4th order term (not used currently!) 
 
-## 3.2. Data file
+### 3.2. Data file
 
 The data file for PQEq is defined in the same way that LAMMPS defines [data files](http://lammps.sandia.gov/doc/read_data.html).    
 
@@ -78,11 +78,11 @@ atom-ID molecule-ID atom-type q x y z sx sy sz
 
 where sx,sy,sz are the relative positions of the shell of atom _i_ with respect to the core of the atom _i_
 
-## 3.3. Coupling PQEq with other Potentials
+## 4. Coupling PQEq with other Potentials
 
 Our implementation allows hybrid combination of PQEq with other available potentials in LAMMPS (e.g. ReaxFF, UFF, Dreiding, CHARMM, and COMPASS) to account for the electrostatic part of the interactions. It is done via the LAMMPS [hybrid and hybrid/overlay styles](http://lammps.sandia.gov/doc/pair_hybrid.html) commands.     
  
-## 4. Examples
+## 5. Examples
 
 The example directory contains several examples for running simulations with PQEq. The example/01PlainPQEq provides the input files for running plain PQEq calculation on the ice crystal. The example/02PQEqReaxFF directory contains an example of coupling PQEq with ReaxFF force field for reactive simulation of RDX explosive. 
 
