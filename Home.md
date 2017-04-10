@@ -4,14 +4,14 @@ Electrostatic interactions play a critical role in determining the properties, s
 The polarization is described using an atomic sized Gaussian shaped electron density that can polarize away from the core in response to internal and external electric fields, while at the same time adjusting the charge on each core (also described as a Gaussian function) so as to achieve a constant chemical potential across all atoms of the system. A schematic of the PQEq model for a two atom system is shown below (Fig. 1). Defining the total charge (core plus shell) on _i_-th atom as _q<sub>i</sub>_, the individual charges on the core and shell are _q<sub>ic</sub> = q<sub>i</sub> + Z<sub>i</sub>_ and _q<sub>is</sub> = -Z<sub>i</sub>_, respectively. 
 <img src="http://i64.tinypic.com/2eog0oj.jpg" border="0" alt="Image and video hosting by TinyPic">
 
-Fig 1. Partition of a two-atom system into core and shell for the PQEq model. Both cores and shells are described by spherical _1s_ Gaussian charge distributions. The core (_ρ<sub>ic</sub>_) consists of two parts; _ρ<sub>i</sub>_ with a variable total charge (_q<sub>i</sub>_) and _ρ<sub>iZ</sub>_ with a fixed total charge (_Z<sub>i</sub>_). The shell (_ρ<sub>is</sub>_) has a fixed total charge of _-Z<sub>i</sub>_. The shell and core of an atom interact with each other through a harmonic spring force. Cores and shells of different atoms interact with each other through Coulombic interactions as well. The atomic charge on each core (_q<sub>i</sub>_) is allowed flow within the system until the atomic chemical potentials are equalized. 
+_Fig 1. Partition of a two-atom system into core and shell for the PQEq model. Both cores and shells are described by spherical _1s_ Gaussian charge distributions. The core (_ρ<sub>ic</sub>_) consists of two parts; _ρ<sub>i</sub>_ with a variable total charge (_q<sub>i</sub>_) and _ρ<sub>iZ</sub>_ with a fixed total charge (_Z<sub>i</sub>_). The shell (_ρ<sub>is</sub>_) has a fixed total charge of _-Z<sub>i</sub>_. The shell and core of an atom interact with each other through a harmonic spring force. Cores and shells of different atoms interact with each other through Coulombic interactions as well. The atomic charge on each core (_q<sub>i</sub>_) is allowed flow within the system until the atomic chemical potentials are equalized._
 
 
 The Coulombic energy is expressed as
 
 <img src="http://i66.tinypic.com/2yjrdp1.jpg" border="0" alt="Image and video hosting by TinyPic">
 
-where _i_ and _j_ are atomic indices. _&#967;<sub>i</sub>_ is the Mulliken electronegativity and _J<sup>0</sup><sub>ii</sub>_ is the idempotential (hardness) or electron capacity of the _i_-th atom. The second sum is the pairwise shielded Coulomb interaction energy between all cores and shells. The _T(r)_ is a 7th order taper function. The _C(r)_ function is electrostatic energy between two Gaussian charges given by
+where _i_ and _j_ are atomic indices. _K<sub>s</sub>_ is spring force constant, &#967;<sub>i</sub>_ is the Mulliken electronegativity and _J<sup>0</sup><sub>ii</sub>_ is the idempotential (hardness) or electron capacity of the _i_-th atom. The second sum is the pairwise shielded Coulomb interaction energy between all cores and shells. The _T(r)_ is a 7th order taper function. The _C(r)_ function is electrostatic energy between two Gaussian charges given by
 
 <a href="http://tinypic.com?ref=2csceh5" target="_blank"><img src="http://i65.tinypic.com/2csceh5.jpg" border="0" alt="Image and video hosting by TinyPic"></a>
 
@@ -78,9 +78,7 @@ or in the data file (see next section):
 
 ### 3.2. Data file
 
-The data file for PQEq is defined in the same way that LAMMPS defines [data files](http://lammps.sandia.gov/doc/read_data.html).    
-
-For the _pqeq_ atom style the [_Atom_](http://lammps.sandia.gov/doc/read_data.html) section has the following format: 
+The data file for PQEq is defined in the same way that LAMMPS defines [data files](http://lammps.sandia.gov/doc/read_data.html). But, for the _pqeq_ atom style the [_Atom_](http://lammps.sandia.gov/doc/read_data.html) section has the following format: 
 
 atom-ID molecule-ID atom-type q x y z sx sy sz 
 
@@ -109,4 +107,4 @@ where _lmp_foo_ is the LAMMPS executable binary and _lammps.in_ is the LAMMPS in
 
 
 ## 8. Reference 
-Naserifar, S., Brooks, D. J., Goddard III, W. A., and Cvicek, V., 2017. Polarizable charge equilibration model for predicting accurate electrostatic interactions in molecules and solids. Journal of Chemical Physics 146, 12 (Mar 28), 124117. 
+S. Naserifar, D. J. Brooks, W. A. Goddard III, and V. Cvicek. Polarizable charge equilibration model for predicting accurate electrostatic interactions in molecules and solids. _J. Chem. Phys._ **146**, 124117 (2017)
