@@ -92,18 +92,13 @@ Use the following command to run each example:
 
 where _lmp_foo_ is the LAMMPS executable binary and _lammps.in_ is the LAMMPS input control file (see above). 
 
-## Authors
+## 6. Developers
 
-* **Billie Thompson** - *Initial work* - [PurpleBooth](https://github.com/PurpleBooth)
+**Saber Naserifar** and **William A. Goddard III**, _[Materials and Process Simulation Center](http://www.wag.caltech.edu/), California Institute of Technology, Pasadena, California 91125, USA_ 
 
-See also the list of [contributors](https://github.com/your/project/contributors) who participated in this project.
 
-## License
+## 7. License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
 
-## Acknowledgments
-
-* Hat tip to anyone who's code was used
-* Inspiration
-* etc
+## 8. Reference 
+Naserifar, S., Brooks, D. J., Goddard III, W. A., and Cvicek, V., 2017. Polarizable charge equilibration model for predicting accurate electrostatic interactions in molecules and solids. Journal of Chemical Physics 146, 12 (Mar 28), 124117. 
