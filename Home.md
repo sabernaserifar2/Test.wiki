@@ -11,8 +11,11 @@ The Coulombic energy is expressed as
 
 <img src="http://i66.tinypic.com/2yjrdp1.jpg" border="0" alt="Image and video hosting by TinyPic">
 
+where _i_ and _j_ are atomic indices. _&#967;<sub>i</sub>_ is the Mulliken electronegativity and _J<sup>0</sup><sub>ii</sub>_ is the idempotential (hardness) or electron capacity of the _i_-th atom. The second sum is the pairwise shielded Coulomb interaction energy between all cores and shells. The _T(r)_ is a 7th order taper function. The _C(r)_ function is electrostatic energy between two Gaussian charges given by
 
+<a href="http://tinypic.com?ref=2csceh5" target="_blank"><img src="http://i65.tinypic.com/2csceh5.jpg" border="0" alt="Image and video hosting by TinyPic"></a>
 
+where the width of the distribution given by _&#945;<sub>ik</sub>_ = _&#955;_/_R<sub>ik</sub><sup>2</sup>_. Here, _R<sub>ik</sub>_ is the covalent atomic radius and _&#955;_ is a parameter that converts the overlap of two Gaussian charges to an effective shielding. 
 
 ## 2. Compiling the Code
 The PQEq code has been developed as a [package](http://lammps.sandia.gov/doc/Section_packages.html) for [LAMMPS](http://lammps.sandia.gov/) molecular dynamics simulator. 
@@ -89,13 +92,13 @@ Our implementation allows hybrid combination of PQEq with other available potent
  
 ## 5. Examples
 
-The example directory contains several examples for running simulations with PQEq. The example/01PlainPQEq provides the input files for running plain PQEq calculation on the ice crystal. The example/02PQEqReaxFF directory contains an example of coupling PQEq with ReaxFF force field for reactive simulation of RDX explosive. 
+The example directory contains several examples for running simulations with PQEq. The examples/01-PlainPQEq provides an example of how to run PQEq charge and shell calculations for the ice crystal. The example/02-PQEq_ReaxFF directory contains an example of coupling PQEq with ReaxFF force field for reactive simulation of RDX system. 
 
-Use the following command to run each example:
+The following command can be used to run each example:
 
 `lmp_foo < lammps.in`
 
-where _lmp_foo_ is the LAMMPS executable binary and _lammps.in_ is the LAMMPS input control file (see above). 
+where _lmp_foo_ is the LAMMPS executable binary and _lammps.in_ is the LAMMPS input control file (see above). It is also possible to run PQEq using several processors. 
 
 ## 6. Developers
 
